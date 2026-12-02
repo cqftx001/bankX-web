@@ -17,7 +17,7 @@ interface Props {
     currentEmail: string;
 }
 
-export function EmailChangeModal({ open, onClose, currentEmail }: Props) {
+export function EmailChangeModal({ open, onClose }: Props) {
 
     const navigate = useNavigate();
     const clearAuth = useAuthStore((s) => s.clearAuth);

@@ -6,8 +6,8 @@ import {
 import { LockOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 
-import { updateMyProfile, updateUserProfile } from '../../api/profile';
-import type { UserProfileVo, UpdateMyProfileRequest, UpdateProfileRequest } from '../../types/profile';
+import { updateMyProfile } from '../../api/profile';
+import type { UserProfileVo, UpdateMyProfileRequest } from '../../types/profile';
 import { BackendError } from '../../api/client';
 
 const { Text } = Typography;
@@ -22,7 +22,6 @@ interface Props {
 export function EditProfileModal({ open, onClose, onSuccess, profile }: Props) {
     const { t } = useTranslation();
     const [form] = Form.useForm<UpdateMyProfileRequest>();
-    const [userForm] = Form.useForm<UpdateProfileRequest>();
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
