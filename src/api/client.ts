@@ -1,25 +1,9 @@
 import axios, { AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
 import type { ResponseResult } from '../types/api';
+import { useAuthStore } from '../stores/authStore';
+import { tokenStorage } from './tokenStorage';
 
-/**
- * Storage key for JWT token in localStorage.
- * Centralized so we don't accidentally use different keys in different places.
- */
-const TOKEN_KEY = 'bankx_token';
-
-/**
- * Helpers for token persistence.
- * Using localStorage = token survives page refresh & new tabs (good for demo).
- *
- * Trade-off: localStorage is vulnerable to XSS. Production banking systems
- * should use httpOnly cookies, but that requires backend cookie support
- * which we haven't implemented yet.
- */
-export const tokenStorage = {
-  get: (): string | null => localStorage.getItem(TOKEN_KEY),
-  set: (token: string): void => localStorage.setItem(TOKEN_KEY, token),
-  clear: (): void => localStorage.removeItem(TOKEN_KEY),
-};
+export { tokenStorage };
 
 /**
  * The axios instance used for all backend calls.
@@ -79,7 +63,11 @@ client.interceptors.response.use(
 
     // 401: clear token. Routing layer will detect missing token and redirect.
     if (status === 401) {
-      tokenStorage.clear();
+      // Clear the token AND the persisted auth state. Clearing only the token
+      // left `isAuthenticated: true` in localStorage, so after the hard redirect
+      // PublicOnlyRoute bounced /login back to the dashboard, which 401'd again:
+      // an endless reload loop.
+      useAuthStore.getState().clearAuth();
       if (window.location.pathname !== '/login') {
         window.location.href = '/login?reason=session_expired';
       }

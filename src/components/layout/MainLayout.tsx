@@ -22,7 +22,7 @@ const { Text } = Typography;
 export function MainLayout() {
   const { t, i18n } = useTranslation();
   const [collapsed, setCollapsed] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [, setIsMobile] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();

@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react';
 import {
     Card, Row, Col, Typography, Descriptions, Button,
-    Spin, Alert, Divider,
+    Spin, Alert,
 } from 'antd';
 import {
     EditOutlined, UserOutlined, MailOutlined,

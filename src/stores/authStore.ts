@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { tokenStorage } from '../api/client';
+import { tokenStorage } from '../api/tokenStorage';
 
 /**
  * Authenticated user info stored in the auth state.
